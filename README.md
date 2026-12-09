@@ -1,40 +1,7 @@
-# InterviewAI
+## Stage 3: dashboard and interview setup
 
-AI-powered mock interview practice system built with Flask, SQLite and open-source NLP.
+Sign in, then visit `/dashboard` or choose **Start interview**. The dashboard aggregates interview and answer data for the signed-in user only. Interview setup validates the job role, interview type, experience level, difficulty, question count and duration, then retains the choices in the signed-in session for the live-interview stage.
 
-## Stage 1 and Stage 2 setup
+If the job-role list is empty, load starter roles with `python -m interview_ai.database.seed_questions`.
 
-### Installation
-
-```bash
-python -m venv .venv
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
-pip install -r interview_ai/requirements.txt
-pip install -r interview_ai/tests/requirements.txt
-```
-
-### Initialize and seed the database
-
-```bash
-python -m interview_ai.database.init_db
-python -m interview_ai.database.seed_questions
-```
-
-### Run the application
-
-```bash
-python -m interview_ai.app
-```
-
-Open `http://127.0.0.1:5000/`. Registration and login are available from the landing-page navigation. Registration hashes passwords using Werkzeug; POST forms include CSRF protection.
-
-Set a strong `SECRET_KEY` environment variable before production deployment. In production also serve over HTTPS so secure session cookies can be used.
-
-### Run tests
-
-```bash
-pytest -q interview_ai/tests
-```
-
-Stage 2 provides the responsive landing page, registration, login and logout. The remainder of the application will be built in the following stages.
+Run the test suite with `pytest -q interview_ai/tests`.
