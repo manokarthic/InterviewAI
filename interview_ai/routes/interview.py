@@ -52,7 +52,6 @@ def setup():
                                    experience_levels=EXPERIENCE_LEVELS, difficulties=DIFFICULTIES,
                                    question_counts=QUESTION_COUNTS, durations=DURATIONS), 400
 
-        # Keep setup choices together until the live interview stage consumes them.
         session["pending_interview_setup"] = {
             "job_role_id": role.id,
             "job_role": role.role_name,
@@ -62,7 +61,7 @@ def setup():
             "question_count": question_count,
             "duration_minutes": duration,
         }
-        flash("Your interview setup is ready. The live interview will begin in the next stage.", "success")
+        flash("Interview setup saved. Ready to begin.", "success")
         return redirect(url_for("interview.setup"))
 
     return render_template(
