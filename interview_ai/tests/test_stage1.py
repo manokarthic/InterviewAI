@@ -18,7 +18,8 @@ def client(app):
     return app.test_client()
 
 
-def test_health_endpoint(client):
+def test_landing_page(client):
     response = client.get("/")
     assert response.status_code == 200
-    assert response.get_json()["status"] == "Database initialized"
+    assert b"Prepare Smarter" in response.data
+    assert b"DEMO SNAPSHOT" in response.data

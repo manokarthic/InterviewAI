@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Log in | InterviewAI{% endblock %}
+{% block content %}
+<section class="auth-section py-5"><div class="container"><div class="auth-card auth-card-narrow mx-auto"><div class="text-center mb-4"><span class="auth-icon"><i class="bi bi-box-arrow-in-right"></i></span><h1 class="h3 fw-bold mt-3">Welcome back</h1><p class="text-secondary">Sign in to continue your preparation.</p></div>
+<form method="post" action="{{ url_for('auth.login') }}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" required value="{{ request.form.get('email', '') }}"></div>
+  <div class="mb-3"><label class="form-label" for="password">Password</label><div class="input-group"><input class="form-control password-field" id="password" name="password" type="password" autocomplete="current-password" required><button class="btn btn-outline-secondary toggle-password" type="button" aria-label="Show password"><i class="bi bi-eye"></i></button></div></div>
+  <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="remember" name="remember"><label class="form-check-label" for="remember">Remember me on this device</label></div>
+  <button class="btn btn-primary w-100" type="submit">Log in <i class="bi bi-arrow-right ms-1"></i></button>
+</form>
+<p class="text-center small text-secondary mt-4 mb-0">New to InterviewAI? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+</div></div></section>
+{% endblock %}

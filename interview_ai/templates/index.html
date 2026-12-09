@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}InterviewAI | Prepare smarter{% endblock %}
+{% block content %}
+<section class="hero-section py-5 py-lg-6">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="eyebrow"><i class="bi bi-stars me-2"></i>INTERVIEW PRACTICE, MADE PERSONAL</span>
+        <h1 class="display-4 fw-bold mt-3 mb-4">Prepare Smarter.<br><span class="text-indigo">Interview Better.</span><br>Get Hired.</h1>
+        <p class="lead text-secondary mb-4">Practice real-world interviews, receive AI-powered feedback and improve your confidence with personalised interview preparation.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}">Start Free Interview <i class="bi bi-arrow-right ms-2"></i></a>
+          <a class="btn btn-outline-secondary btn-lg" href="#features">Explore features</a>
+        </div>
+        <div class="hero-note mt-4"><i class="bi bi-shield-check me-2"></i>Free to use · Your practice data stays yours</div>
+      </div>
+      <div class="col-lg-5">
+        <div class="preview-card shadow-soft">
+          <div class="d-flex justify-content-between align-items-center mb-4"><div><span class="small text-muted">PRACTICE SESSION</span><h2 class="h5 mt-1 mb-0">Python Developer</h2></div><span class="status-pill"><span></span>Ready</span></div>
+          <div class="question-preview"><div class="avatar"><i class="bi bi-person-video3"></i></div><div><span class="small text-muted">QUESTION 01</span><p class="fw-semibold mb-0 mt-1">How do you handle exceptions in Python?</p></div></div>
+          <div class="score-preview mt-4"><div class="d-flex justify-content-between"><span class="small text-muted">Your confidence grows with practice</span><span class="small fw-semibold text-teal">+ steady progress</span></div><div class="progress mt-2" role="progressbar" aria-label="Illustrative progress"><div class="progress-bar" style="width: 72%"></div></div></div>
+          <p class="demo-disclaimer mt-3 mb-0">Illustrative preview — not a real user score.</p>
+        </div>
+        <div class="floating-tag"><i class="bi bi-lightbulb-fill me-2"></i>Learn from every answer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section-space bg-soft">
+  <div class="container">
+    <div class="section-heading text-center mx-auto mb-5"><span class="eyebrow">TOOLS FOR YOUR NEXT STEP</span><h2 class="section-title mt-2">Everything you need to practice with confidence</h2><p class="text-secondary">A focused preparation space designed for students, graduates and job seekers.</p></div>
+    <div class="row g-4">
+      {% set features = [
+        ('bi-chat-dots', 'AI interview questions', 'Practice role-relevant questions selected for your session.'),
+        ('bi-clipboard2-check', 'Answer evaluation', 'Review transparent feedback on relevance, completeness and key concepts.'),
+        ('bi-graph-up-arrow', 'Performance analytics', 'Track your practice history and identify areas to work on.'),
+        ('bi-briefcase', 'Job role practice', 'Prepare for technical, HR, communication and mixed interviews.'),
+        ('bi-clock-history', 'Interview history', 'Return to your previous sessions and learn from your progress.'),
+        ('bi-lightbulb', 'Skill suggestions', 'Get practical recommendations for your next study session.')
+      ] %}
+      {% for icon, title, description in features %}<div class="col-md-6 col-lg-4"><article class="feature-card h-100"><div class="feature-icon"><i class="bi {{ icon }}"></i></div><h3 class="h5 mt-3">{{ title }}</h3><p class="text-secondary mb-0">{{ description }}</p></article></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" class="section-space">
+  <div class="container"><div class="section-heading text-center mx-auto mb-5"><span class="eyebrow">SIMPLE BY DESIGN</span><h2 class="section-title mt-2">A better routine, one answer at a time</h2></div>
+    <div class="row g-3">
+      {% set steps = [('01', 'Select your job role', 'Choose what you are preparing for.'), ('02', 'Start a mock interview', 'Set your level and practice format.'), ('03', 'Answer questions', 'Work through one prompt at a time.'), ('04', 'Review feedback', 'See strengths and improvement areas.'), ('05', 'Keep improving', 'Use each practice session to guide the next.') ] %}
+      {% for number, title, description in steps %}<div class="col-md"><div class="step-card h-100"><span class="step-number">{{ number }}</span><h3 class="h6 mt-3">{{ title }}</h3><p class="small text-secondary mb-0">{{ description }}</p></div></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-space bg-soft"><div class="container"><div class="demo-stat-card"><div><span class="eyebrow">DEMO SNAPSHOT</span><h2 class="h3 mt-2 mb-1">A preview of the practice experience</h2><p class="small text-secondary mb-0">These are illustrative interface values, not platform user statistics.</p></div><div class="demo-stat"><strong>10</strong><span>practice roles</span></div><div class="demo-stat"><strong>4</strong><span>feedback dimensions</span></div><div class="demo-stat"><strong>100%</strong><span>free to get started</span></div></div></div></section>
+
+<section class="cta-section py-5"><div class="container text-center py-3"><h2 class="text-white fw-bold">Your next interview starts with practice.</h2><p class="text-white-50">Build confidence at your own pace with InterviewAI.</p><a class="btn btn-light btn-lg" href="{{ url_for('auth.register') }}">Create your free account</a></div></section>
+{% endblock %}

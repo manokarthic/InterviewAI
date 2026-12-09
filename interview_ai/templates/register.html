@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Create account | InterviewAI{% endblock %}
+{% block content %}
+<section class="auth-section py-5"><div class="container"><div class="auth-card mx-auto"><div class="text-center mb-4"><span class="auth-icon"><i class="bi bi-person-plus"></i></span><h1 class="h3 fw-bold mt-3">Create your account</h1><p class="text-secondary">Start building interview confidence, one practice at a time.</p></div>
+<form method="post" action="{{ url_for('auth.register') }}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3"><label class="form-label" for="name">Full name</label><input class="form-control" id="name" name="name" autocomplete="name" maxlength="120" required value="{{ request.form.get('name', '') }}"></div>
+  <div class="mb-3"><label class="form-label" for="email">Email address</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" required value="{{ request.form.get('email', '') }}"></div>
+  <div class="row g-3"><div class="col-md-6"><label class="form-label" for="password">Password</label><div class="input-group"><input class="form-control password-field" id="password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required><button class="btn btn-outline-secondary toggle-password" type="button" aria-label="Show password"><i class="bi bi-eye"></i></button></div><div class="form-text">Use at least 8 characters.</div></div><div class="col-md-6"><label class="form-label" for="confirm_password">Confirm password</label><input class="form-control" id="confirm_password" name="confirm_password" type="password" maxlength="128" autocomplete="new-password" required></div></div>
+  <div class="row g-3 mt-1"><div class="col-md-6"><label class="form-label" for="qualification">Education qualification <span class="text-muted fw-normal">(optional)</span></label><input class="form-control" id="qualification" name="qualification" maxlength="180" value="{{ request.form.get('qualification', '') }}" placeholder="e.g. B.Sc. Computer Science"></div><div class="col-md-6"><label class="form-label" for="college">College name <span class="text-muted fw-normal">(optional)</span></label><input class="form-control" id="college" name="college" maxlength="180" value="{{ request.form.get('college', '') }}" placeholder="Your institution"></div></div>
+  <button class="btn btn-primary w-100 mt-4" type="submit">Create account <i class="bi bi-arrow-right ms-1"></i></button>
+</form>
+<p class="text-center small text-secondary mt-4 mb-0">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p><p class="privacy-note text-center mt-3 mb-0"><i class="bi bi-lock me-1"></i>Your password is securely hashed before it is stored.</p>
+</div></div></section>
+{% endblock %}
