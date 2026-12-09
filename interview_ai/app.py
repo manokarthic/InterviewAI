@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
@@ -25,11 +27,13 @@ def create_app(config_name="development"):
     from interview_ai.routes.auth import auth_bp
     from interview_ai.routes.dashboard import dashboard_bp
     from interview_ai.routes.interview import interview_bp
+    from interview_ai.routes.question_bank import question_bank_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(interview_bp)
-    app.context_processor(lambda: {"current_year": __import__("datetime").datetime.utcnow().year})
+    app.register_blueprint(question_bank_bp)
+    app.context_processor(lambda: {"current_year": datetime.utcnow().year})
 
     with app.app_context():
         db.create_all()
